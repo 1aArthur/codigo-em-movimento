@@ -4,8 +4,41 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "serve": "python3 -m http.server 8000",
+    "serve": "npm run dev",
     "generate:data": "node generate-courses.mjs",
-    "test": "node --test"
+    "test": "node --test *.test.js",
+    "dev": "npm run build:lynx && vite",
+    "build:lynx": "rspeedy build --environment web",
+    "build": "npm run build:motion && vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0 --ignore-pattern 'app.js'",
+    "build:motion": "rspeedy build --environment web && mkdir -p public/motion && cp -r build/motion/. public/motion/",
+    "lint:legacy": "eslint app.js --max-warnings 0"
+  },
+  "dependencies": {
+    "@lynx-js/web-core": "0.31.0",
+    "@solidjs/web": "2.0.6",
+    "solid-js": "2.0.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@lynx-js/react": "0.130.1",
+    "@lynx-js/react-rsbuild-plugin": "0.22.9",
+    "@lynx-js/rspeedy": "0.19.5",
+    "@playwright/test": "1.66.1",
+    "@rsbuild/core": "2.3.10",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.5"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
   }
 }
