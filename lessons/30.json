@@ -1,0 +1,202 @@
+[
+  {
+    "dia": 1,
+    "objetivo": "Escolher um problema pequeno para o Farol e rodar a mesma mensagem no navegador e no Node.",
+    "explicacao": "O Farol começa com uma necessidade que dá para observar: depois de estudar, você quer anotar o que fez sem abrir uma planilha. Hoje basta escrever essa necessidade em uma frase e fazer o computador mostrar uma mensagem que tenha a ver com ela. A primeira saída confirma que o ambiente está pronto antes de você montar a página.\n\nO console do navegador aceita JavaScript digitado nas ferramentas de desenvolvimento. O Node também executa JavaScript, mas lê um arquivo quando você roda node primeiro-sinal.js no terminal, na pasta desse arquivo. Como console.log funciona nos dois ambientes, compare as saídas para descobrir se está executando a versão que acabou de salvar.",
+    "arquivo": "primeiro-sinal.js",
+    "codigo": "// Esta mensagem usa uma sessão de estudo inventada.\nconsole.log('Farol: anotar 15 minutos de revisão.');",
+    "pratica": "Escreva no README do seu Farol qual anotação costuma se perder depois do estudo. Crie uma mensagem para esse caso, rode-a nas ferramentas do navegador e em um arquivo com Node; anote como repetir os dois passos.",
+    "dica": "Se o Node não achar o arquivo, confira a pasta aberta no terminal antes de mexer no JavaScript.",
+    "criterio": "O README nomeia a anotação que o Farol quer preservar e outra pessoa consegue obter a mesma linha de saída nos dois ambientes por meio das instruções."
+  },
+  {
+    "dia": 2,
+    "objetivo": "Criar o cabeçalho semântico do Farol e fazer um botão mudar a saudação.",
+    "explicacao": "Separe o título da página do conteúdo principal. Use header para apresentar o Farol e main para a área de estudo. Um button já informa que existe uma ação e pode ser acionado pelo teclado. Isso evita imitar um botão com um elemento que só reage ao clique do mouse.\n\nUse const para guardar um valor que você não pretende reatribuir, como o nome do tema. Use let para dados que mudam, como a contagem de cliques. O trecho dentro do ouvinte de click só roda quando o botão é acionado; é nesse momento que ele recalcula a frase visível.",
+    "arquivo": "cabecalho.html",
+    "codigo": "<!doctype html>\n<html lang='pt-BR'>\n<meta charset='utf-8'>\n<title>Farol</title>\n<!-- O botão tem uma ação, mas não envia nenhum formulário. -->\n<header><h1>Farol</h1></header>\n<main>\n  <p id='saudacao'></p>\n  <button type='button' id='sinal'>Registrar ensaio</button>\n</main>\n<script>\nconst tema = 'desenho';\nlet cliques = 0;\nconst saudacao = document.querySelector('#saudacao');\nsaudacao.textContent = `Bom estudo de ${tema}!`;\ndocument.querySelector('#sinal').addEventListener('click', () => {\n  cliques += 1;\n  saudacao.textContent = `Bom estudo de ${tema}! Ensaios: ${cliques}`;\n});\n</script>\n</html>",
+    "pratica": "Monte a primeira página do Farol com uma saudação para um tema que você estuda. Escolha um rótulo explícito para o botão e faça a saudação mostrar quantas vezes ele foi acionado, sem recarregar a página.",
+    "dica": "Com o nome do tema em uma variável só, trocar o assunto não exige editar duas frases.",
+    "criterio": "Ao abrir a página, o título Farol e a saudação aparecem. Apertar o botão duas vezes muda a contagem de 1 para 2 sem recarregar a página."
+  },
+  {
+    "dia": 3,
+    "objetivo": "Ler uma meta na página e criar um cartão de sessão com os métodos do DOM.",
+    "explicacao": "O navegador representa os elementos da página em uma árvore chamada DOM. querySelector encontra o primeiro elemento que corresponde a um seletor; se o seletor não corresponder a nada, devolve null. O script do exemplo vem depois dos elementos, por isso eles já existem quando a busca acontece.\n\nLeia a meta com textContent e use outro elemento para exibir a sessão. createElement cria um nó que ainda não aparece na página. Só depois de preencher esse nó e anexá-lo à lista é que a sessão fica visível. A meta continua no lugar original.",
+    "arquivo": "meta-e-cartao.html",
+    "codigo": "<!doctype html>\n<html lang='pt-BR'>\n<meta charset='utf-8'>\n<title>Meta do Farol</title>\n<!-- A meta fica no parágrafo mesmo depois da criação do cartão. -->\n<main>\n  <h1>Plano de hoje</h1>\n  <p id='meta'>Repassar escalas</p>\n  <ul id='sessoes' aria-label='Sessões planejadas'></ul>\n</main>\n<script>\nconst meta = document.querySelector('#meta').textContent.trim();\nconst cartao = document.createElement('li');\ncartao.textContent = `Sessão planejada: ${meta}`;\ndocument.querySelector('#sessoes').append(cartao);\n</script>\n</html>",
+    "pratica": "No Farol, escreva uma meta em um parágrafo e mostre um cartão com o conteúdo dessa meta e a duração planejada. Depois mude apenas o parágrafo e recarregue para verificar se o cartão acompanha o novo texto.",
+    "dica": "Se aparecer um erro ao ler textContent, confira primeiro se o seletor corresponde ao id do parágrafo.",
+    "criterio": "Após trocar o texto da meta de 'Rever acordes' para 'Rever ritmos', o cartão mostra 'Rever ritmos' e a duração escolhida, sem repetir o texto no script."
+  },
+  {
+    "dia": 4,
+    "objetivo": "Representar três sessões como objetos e desenhar a lista a partir desses dados.",
+    "explicacao": "Uma sessão pode reunir título e duração no mesmo objeto. Um array guarda vários desses objetos em ordem. Você pode ler o primeiro com sessões[0] se a variável se chamar sessões; no trecho abaixo, o nome foi escrito sem acento: sessoes. O índice começa em zero.\n\nA lista da página não precisa de uma linha de HTML pronta para cada sessão. O laço for...of pega um objeto por vez e pode aplicar a mesma regra de apresentação aos três. Quando você altera apenas o array, todos os cartões continuam usando o mesmo formato.",
+    "arquivo": "sessoes-de-amostra.html",
+    "codigo": "<!doctype html>\n<html lang='pt-BR'>\n<meta charset='utf-8'>\n<title>Sessões do Farol</title>\n<h1>Sessões previstas</h1>\n<ul id='vitrine'></ul>\n<script>\n// Cada objeto fornece os valores de um cartão.\nconst sessoes = [\n  { titulo: 'Separar referências', minutos: 10 },\n  { titulo: 'Esboçar o mapa', minutos: 25 },\n  { titulo: 'Rever as legendas', minutos: 15 },\n];\nconst lista = document.querySelector('#vitrine');\nfor (const sessao of sessoes) {\n  const item = document.createElement('li');\n  item.textContent = `${sessao.titulo} (${sessao.minutos} min)`;\n  lista.append(item);\n}\n</script>\n</html>",
+    "pratica": "Troque o cartão fixo do Farol por três sessões inventadas com títulos e durações diferentes. Mova a última sessão para o começo do array sem editar o laço nem a lista no HTML.",
+    "dica": "Use o mesmo nome de propriedade nos três objetos; título e duração não precisam de um formato novo a cada cartão.",
+    "criterio": "A página exibe exatamente três cartões com minutos; depois de mover o último registro no array, ele aparece primeiro ao recarregar."
+  },
+  {
+    "dia": 5,
+    "objetivo": "Adicionar uma sessão pelo formulário e confirmar o registro na própria página.",
+    "explicacao": "Escute o evento submit no formulário, não o click do botão. Assim, clicar em Adicionar e pressionar Enter no campo acionam a mesma regra. Dentro do ouvinte, preventDefault cancela o envio padrão, que poderia navegar para outra página ou recarregar a atual.\n\nLeia o valor do campo, retire espaços das pontas e mostre a confirmação depois de incluir a sessão. Uma região com role='status' permite que tecnologias assistivas anunciem o texto atualizado. Por enquanto, a sessão vive na página aberta; recarregar ainda pode apagar o que foi adicionado.",
+    "arquivo": "registro-rapido.html",
+    "codigo": "<!doctype html>\n<html lang='pt-BR'>\n<meta charset='utf-8'>\n<title>Registro rápido no Farol</title>\n<form id='registro'>\n  <label for='titulo'>Título da sessão</label>\n  <input id='titulo' name='titulo' required>\n  <button type='submit'>Adicionar</button>\n</form>\n<p id='retorno' role='status'></p>\n<ul id='novas' aria-label='Sessões adicionadas'></ul>\n<script>\n// O mesmo ouvinte recebe o envio por Enter ou pelo botão.\nconst registro = document.querySelector('#registro');\nconst retorno = document.querySelector('#retorno');\nregistro.addEventListener('submit', (evento) => {\n  evento.preventDefault();\n  const titulo = registro.elements.namedItem('titulo').value.trim();\n  if (titulo === '') {\n    retorno.textContent = 'Digite um título para a sessão.';\n    return;\n  }\n  const item = document.createElement('li');\n  item.textContent = titulo;\n  document.querySelector('#novas').append(item);\n  registro.reset();\n  retorno.textContent = `Sessão adicionada: ${titulo}.`;\n});\n</script>\n</html>",
+    "pratica": "Acrescente o formulário abaixo da lista do Farol. Registre 'Praticar ritmo' clicando no botão e depois registre 'Ouvir gravação' com Enter. Confira a ordem das duas novas sessões e a mensagem após cada envio.",
+    "dica": "Mantenha a confirmação fora da lista para que ela não pareça mais uma sessão registrada.",
+    "criterio": "Clique e Enter adicionam uma sessão cada, sem apagar as anteriores. A confirmação descreve o último registro e um título feito só de espaços não cria cartão."
+  },
+  {
+    "dia": 6,
+    "objetivo": "Converter minutos do formulário e distinguir ausência de valor de um texto vazio.",
+    "explicacao": "O valor lido com value chega como string, mesmo quando o campo representa minutos. Tire os espaços e rejeite o texto vazio antes de chamar Number: a conversão de uma string vazia resulta em zero. Depois confira se o resultado é um inteiro seguro e positivo. Para o estado, aceite apenas as opções que o Farol sabe apresentar.\n\nUse valores diferentes para situações diferentes. Uma propriedade que não existe costuma resultar em undefined; você pode usar null para registrar que o tema ainda não foi escolhido. Já '' é um texto presente cujo comprimento é zero. Distinguir esses casos ajuda a mostrar a mensagem certa em vez de tratar tudo como zero ou falso.",
+    "arquivo": "valores-do-formulario.js",
+    "codigo": "// As duas entradas representam valores vindos de campos do Farol.\nfor (const entrada of [{ minutos: '25', rotulo: '  Ritmo  ', estado: 'planejada' }, { minutos: ' ', rotulo: '', estado: 'outra' }]) {\n  const texto = entrada.minutos.trim();\n  const minutos = texto === '' ? NaN : Number(texto);\n  const rotuloValido = entrada.rotulo.trim() !== '';\n  const estadoValido = ['planejada', 'em andamento', 'concluída'].includes(entrada.estado);\n  console.log(Number.isSafeInteger(minutos) && minutos > 0, rotuloValido, estadoValido);\n}\nconst rascunho = { tema: null, rotulo: '' };\nconsole.log(rascunho.minutos === undefined, rascunho.tema === null, rascunho.rotulo === '');",
+    "pratica": "Adicione minutos e estado ao formulário do Farol. Defina uma faixa de 1 a 180 minutos inteiros, rejeite rótulos sem conteúdo e aceite apenas os três estados previstos. Anote o que cada um de null, undefined e '' significa no seu modelo.",
+    "dica": "Rode typeof no valor antes e depois de Number; ver 25 no console nem sempre diz se é texto ou número.",
+    "criterio": "Com rótulo e estado válidos, 1 e 180 são aceitos; campo vazio, 0, 181 e 2,5 são recusados. Um rótulo em branco ou um estado fora da lista também impede o registro."
+  },
+  {
+    "dia": 7,
+    "objetivo": "Derivar o estado de uma sessão dos minutos registrados com condições explícitas.",
+    "explicacao": "Nesta regra, uma sessão começa planejada quando tem zero minutos feitos. Com algum tempo registrado, mas abaixo da meta, ela fica em andamento. Ao atingir ou ultrapassar a meta, passa a concluída. Teste primeiro os dados que não fazem sentido, como uma meta menor que um minuto.\n\nUse === para comparar com zero sem converter strings no meio da decisão. O texto '0' e o número 0 não são o mesmo valor; a conversão cabe ao formulário. Monte uma tabela com a expectativa de cada caso antes de escrever a condição. Assim fica claro onde entra o caso que está exatamente na meta.",
+    "arquivo": "decisao-de-estado.js",
+    "codigo": "// A última entrada ainda é texto e não deve virar uma sessão planejada.\nconst meta = 20;\nfor (const feitos of [0, 1, 19, 20, 21, -1, '0']) {\n  let estado;\n  if (!Number.isSafeInteger(feitos) || feitos < 0 || meta < 1) {\n    estado = 'dados inválidos';\n  } else if (feitos === 0) {\n    estado = 'planejada';\n  } else if (feitos < meta) {\n    estado = 'em andamento';\n  } else {\n    estado = 'concluída';\n  }\n  console.log(JSON.stringify(feitos), estado);\n}",
+    "pratica": "No cartão do Farol, separe a meta em minutos do total feito e calcule o estado em vez de pedir que a pessoa os mantenha em sincronia. Rode a regra com uma meta de 30 minutos, incluindo um registro negativo.",
+    "dica": "Escreva os limites lado a lado: 29, 30 e 31 ajudam a encontrar a diferença entre < e <=.",
+    "criterio": "Com meta de 30, a interface mostra planejada para 0, em andamento para 29 e concluída para 30 e 31. Um total negativo é rejeitado antes de chegar ao cartão."
+  },
+  {
+    "dia": 8,
+    "objetivo": "Montar o histórico de uma semana e remover uma sessão pelo ID sem reordenar as demais.",
+    "explicacao": "O índice de uma sessão muda quando você insere ou remove outra. Um identificador, como s-b, permanece o mesmo ao longo dessas mudanças. Use um laço para reunir as sessões da semana na ordem em que foram registradas e outro para encontrar a entrada com o ID escolhido.\n\nSe a busca encontrar a posição, splice(posição, 1) remove um item e mantém a ordem relativa dos outros. Confira o resultado da busca antes de remover: usar -1 com splice excluiria a última entrada. Aqui a semana é um intervalo com início incluso e fim exclusivo. A comparação por texto só funciona dessa forma porque as datas estão no formato AAAA-MM-DD com zeros à esquerda.",
+    "arquivo": "busca-no-historico.js",
+    "codigo": "// A primeira data da semana seguinte fica fora da seleção.\nconst sessoes = [\n  { id: 's-a', dia: '2026-03-02' },\n  { id: 's-b', dia: '2026-03-04' },\n  { id: 's-c', dia: '2026-03-08' },\n  { id: 's-d', dia: '2026-03-09' },\n];\nconst semana = [];\nfor (const sessao of sessoes) {\n  if (sessao.dia >= '2026-03-02' && sessao.dia < '2026-03-09') semana.push(sessao.id);\n}\nlet posicao = -1;\nfor (let i = 0; i < sessoes.length; i += 1) {\n  if (sessoes[i].id === 's-b') {\n    posicao = i;\n    break;\n  }\n}\nif (posicao !== -1) sessoes.splice(posicao, 1);\nconsole.log(semana.join(', '), sessoes.map((sessao) => sessao.id).join(', '));",
+    "pratica": "Monte um histórico do Farol com uma sessão anterior à semana, três dentro dela e uma da semana seguinte. Localize e remova a sessão do meio pelo ID, atualize o histórico e tente remover o mesmo ID outra vez.",
+    "dica": "Atualize a tela a partir do histórico recalculado; uma lista de IDs coletada antes da remoção não muda sozinha.",
+    "criterio": "O histórico começa com três sessões em ordem, passa a mostrar a primeira e a terceira depois da remoção e não muda na segunda tentativa com o mesmo ID."
+  },
+  {
+    "dia": 9,
+    "objetivo": "Separar a validação e o cálculo de progresso da lógica que atualiza a tela.",
+    "explicacao": "Uma função pode receber seus dados pelos parâmetros e devolver um resultado com return, sem ler campos nem escrever no DOM. Isso permite chamar a validação a partir do formulário e também em um teste. Escreva o contrato primeiro: a validação recebe minutos já convertidos e devolve true ou false.\n\nPara o progresso, use uma função que receba quantas sessões foram concluídas e quantas existem no total. Defina o caso vazio antes da divisão para não obter NaN. O exemplo arredonda o percentual para a tela; ele supõe contagens inteiras, com o total de concluídas entre zero e o total cadastrado.",
+    "arquivo": "regra-de-progresso.js",
+    "codigo": "// As regras podem ser chamadas em Node sem abrir o navegador.\nfunction minutosValidos(minutos, limite = 180) {\n  return Number.isSafeInteger(minutos) && minutos >= 1 && minutos <= limite;\n}\nfunction calcularProgresso(concluidas, total) {\n  if (total === 0) return 0;\n  return Math.round((concluidas / total) * 100);\n}\nconsole.log(minutosValidos(25), minutosValidos('25'));\nconsole.log(calcularProgresso(2, 3), calcularProgresso(0, 0));",
+    "pratica": "Extraia do Farol uma função para validar os minutos e outra para calcular a porcentagem de sessões concluídas. Chame a primeira antes de registrar a sessão e a segunda sempre que uma sessão for adicionada, concluída ou removida.",
+    "dica": "Se a função precisa de document para calcular uma porcentagem, passe o dado que ela lê da tela como argumento.",
+    "criterio": "O indicador mostra 0% com a lista vazia e 67% com duas de três sessões concluídas. A função de validação retorna false para 181 sem consultar a página."
+  },
+  {
+    "dia": 10,
+    "objetivo": "Derivar os filtros e os totais da semana com filter, map e reduce.",
+    "explicacao": "Use filter para manter só as sessões que atendem ao filtro escolhido e map para transformá-las em valores úteis na tela. A lista filtrada pode ser exibida sem substituir o histórico que deu origem a ela. Para o Farol, isso significa voltar de Concluídas para Todas sem perder nenhuma sessão.\n\nUse reduce para somar os minutos das sessões que entraram no resumo. Começar com 0 faz a soma funcionar até quando não há linhas. A amostra já contém apenas registros da semana; no Farol, selecione a semana primeiro e decida se o resumo acompanha o filtro exibido ou mostra sempre o total geral.",
+    "arquivo": "resumo-derivado.js",
+    "codigo": "// Amostra da semana: aqui a soma considera apenas sessões concluídas.\nconst semana = [\n  { titulo: 'Separar os exemplos', feitos: 15, estado: 'concluída' },\n  { titulo: 'Testar a leitura', feitos: 5, estado: 'em andamento' },\n  { titulo: 'Corrigir anotações', feitos: 20, estado: 'concluída' },\n];\nconst concluidas = semana.filter((sessao) => sessao.estado === 'concluída');\nconst linhas = concluidas.map(({ titulo, feitos }) => `${titulo}: ${feitos} min`);\nconst total = concluidas.reduce((soma, sessao) => soma + sessao.feitos, 0);\nconsole.log(linhas, `Total concluído: ${total} min`);",
+    "pratica": "Crie no Farol os filtros Todas e Concluídas para a semana selecionada. Identifique na tela de qual seleção vem o total e calcule-o a partir dos minutos feitos nos registros visíveis. Confira o resumo com a lista cheia e vazia.",
+    "dica": "Guarde o resultado de cada etapa em uma variável e inspecione o array antes de encadear métodos.",
+    "criterio": "Com os dados do exemplo, o filtro Todas mostra três linhas e 40 min; Concluídas mostra duas e 35 min. Uma semana sem sessões mostra 0 min."
+  },
+  {
+    "dia": 11,
+    "objetivo": "Ligar temas, tarefas e sessões por identificadores e atualizar somente a tarefa escolhida.",
+    "explicacao": "Uma tarefa pode guardar o ID do tema a que pertence, e uma sessão pode guardar o ID da sua tarefa. Assim, se você renomear o tema, o Farol busca o novo nome no cadastro em vez de corrigir uma cópia em cada sessão. Os IDs continuam iguais mesmo quando os nomes mudam.\n\nAtribuir um objeto a outra variável não cria uma cópia. As duas variáveis apontam para o mesmo objeto. No exemplo, map percorre o array e o spread cria um novo objeto só para a tarefa renomeada. A cópia é rasa: se as tarefas passarem a ter objetos internos e você alterar um deles, copie esse nível também.",
+    "arquivo": "vinculos-do-plano.js",
+    "codigo": "// IDs ligam os registros sem duplicar o nome do tema.\nconst tema = { id: 't-cor', nome: 'Teoria das cores' };\nconst tarefas = [\n  { id: 'a', temaId: tema.id, titulo: 'Separar amostras' },\n  { id: 'b', temaId: tema.id, titulo: 'Comparar tons' },\n];\nconst sessao = { id: 's-1', tarefaId: 'b', minutos: 15 };\nconst novas = tarefas.map((tarefa) => tarefa.id === sessao.tarefaId\n  ? { ...tarefa, titulo: 'Comparar tons frios' }\n  : tarefa);\nconsole.log(tarefas[1].titulo, novas[1].titulo, tarefas[0] === novas[0]);",
+    "pratica": "Cadastre no Farol um tema com duas tarefas e vincule uma sessão à segunda. Implemente a renomeação de tarefa pelo ID e atualize o título mostrado na sessão sem reescrever o registro da sessão.",
+    "dica": "Guarde uma referência ao array anterior antes de editar. Ela ajuda a provar que o título original não mudou por acidente.",
+    "criterio": "Ao renomear a segunda tarefa, só ela e os cartões que a referenciam passam a exibir o novo título. A primeira tarefa e o título no array anterior permanecem intactos."
+  },
+  {
+    "dia": 12,
+    "objetivo": "Recusar temas repetidos com Set e localizar sessões pelo ID com Map.",
+    "explicacao": "Um Set guarda valores sem repetição e responde se um valor já existe com has. Para definir o que conta como tema repetido, normalize o texto, tire os espaços das pontas e passe-o para minúsculas antes de consultar o conjunto. Guarde o nome original na tela para não obrigar a pessoa a ver todos os temas em minúsculas.\n\nUse um Map quando além da chave você precisa recuperar o registro associado. No índice do Farol, a chave é o ID e o valor é a sessão. Map.set substitui o valor se a chave já existe, então o cadastro precisa impedir a reutilização indevida de IDs. Ao alterar a coleção, mantenha o índice em sincronia ou recrie-o a partir dos dados atuais.",
+    "arquivo": "indices-do-plano.js",
+    "codigo": "// A normalização muda a chave de busca, não o texto mostrado.\nconst chaves = new Set();\nfor (const nome of ['Cartografia', ' cartografia ', 'Botânica']) {\n  const chave = nome.normalize('NFC').trim().toLocaleLowerCase('pt-BR');\n  if (chaves.has(chave)) {\n    console.log('Tema repetido:', nome.trim());\n  } else {\n    chaves.add(chave);\n    console.log('Tema aceito:', nome.trim());\n  }\n}\nconst sessoes = [{ id: 's-mapa', titulo: 'Ler a escala' }, { id: 's-folha', titulo: 'Desenhar a folha' }];\nconst porId = new Map(sessoes.map((sessao) => [sessao.id, sessao]));\nconsole.log(porId.get('s-folha').titulo, porId.has('s-fora'));",
+    "pratica": "No cadastro de temas do Farol, impeça que 'Cartografia' e ' cartografia ' criem duas entradas. Indexe as sessões por ID com Map e use o índice para abrir uma sessão; atualize-o depois de removê-la.",
+    "dica": "Dois títulos iguais podem pertencer a sessões diferentes; o índice das sessões só deve usar o identificador.",
+    "criterio": "O segundo tema equivalente recebe a mensagem de duplicidade. A busca pelo ID de uma sessão apresenta o cartão certo e passa a indicar ausência depois da remoção."
+  },
+  {
+    "dia": 13,
+    "objetivo": "Aplicar opções padrão e copiar as configurações do Farol sem alterar as atuais.",
+    "explicacao": "A desestruturação dá nome a valores retirados de um objeto. Um padrão como filtro = 'todas' vale quando a propriedade está ausente ou é undefined; ele não substitui null. O rest recolhe as propriedades restantes em outro objeto, o que permite separar as opções de tela de um grupo de preferências.\n\nNa criação do novo objeto, o spread copia as propriedades na ordem em que aparecem. O que vem depois substitui o que veio antes com o mesmo nome. É uma cópia rasa: para trocar contraste sem mexer nas preferências antigas, copie também o objeto visual em vez de modificar visual.contraste diretamente.",
+    "arquivo": "preferencias-copiadas.js",
+    "codigo": "// A opção nova substitui só o contraste do objeto visual.\nconst atuais = { ordem: 'recentes', visual: { contraste: 'padrão', fonte: 'grande' } };\nconst { filtro = 'todas', visual = {}, ...restantes } = atuais;\nconst proximas = { ...restantes, filtro, visual: { ...visual, contraste: 'alto' } };\nconsole.log(proximas.filtro, proximas.ordem, proximas.visual.fonte);\nconsole.log(atuais.visual.contraste, proximas.visual.contraste);",
+    "pratica": "Defina no Farol um filtro inicial para quando a preferência não estiver salva. Crie uma segunda configuração com contraste alto e preserve o tamanho da fonte. Compare o objeto antigo com o novo antes de aplicar a troca à tela.",
+    "dica": "Compare atuais.visual === proximas.visual. Para essa alteração, o resultado precisa ser false.",
+    "criterio": "Sem filtro salvo, a configuração nova usa 'todas'. Trocar o contraste não altera o objeto original nem perde a ordem ou o tamanho da fonte."
+  },
+  {
+    "dia": 14,
+    "objetivo": "Criar filtros que lembrem a própria configuração sem usar uma variável global.",
+    "explicacao": "Uma variável declarada dentro de uma função pertence ao escopo daquela chamada. Outra função criada ali consegue continuar acessando essa variável mesmo depois que a função que a criou termina. Essa combinação é chamada de closure. Cada chamada de criarFiltro recebe seu próprio temaId.\n\nO filter recebe uma função que chama uma vez para cada sessão. Esse tipo de função passada como argumento é um callback. Entregue a função guardada na variável, sem parênteses: o próprio filter vai passá-la a sessão. Como cada filtro captura um tema diferente, o Farol pode usá-los lado a lado.",
+    "arquivo": "filtros-com-memoria.js",
+    "codigo": "// As duas funções retornadas lembram temas diferentes.\nfunction criarFiltro(temaId) {\n  return (sessao) => sessao.temaId === temaId;\n}\nconst sessoes = [\n  { temaId: 'som', titulo: 'Marcar o compasso' },\n  { temaId: 'cor', titulo: 'Misturar ocre' },\n  { temaId: 'som', titulo: 'Ouvir o ensaio' },\n];\nconst deSom = criarFiltro('som');\nconst deCor = criarFiltro('cor');\nconsole.log(sessoes.filter(deSom).map((sessao) => sessao.titulo));\nconsole.log(sessoes.filter(deCor).map((sessao) => sessao.titulo));\nconsole.log(sessoes.filter(deSom).length);",
+    "pratica": "Implemente no Farol um filtro por tema e use duas instâncias para gerar duas prévias do histórico. Chame o filtro do primeiro tema, use o do segundo e depois volte ao primeiro com os mesmos dados.",
+    "dica": "Se ambos os filtros passam a devolver o último tema escolhido, procure uma opção declarada fora da função que cria o filtro.",
+    "criterio": "Com a amostra, as chamadas na ordem som, cor, som retornam respectivamente duas, uma e duas sessões, sempre do tema esperado."
+  },
+  {
+    "dia": 15,
+    "objetivo": "Comparar uma classe de sessão com dados simples e regras compostas por função.",
+    "explicacao": "Uma classe descreve como construir objetos e onde ficam os comportamentos compartilhados. No exemplo, cada Sessao tem seus próprios minutos, mas o método atingiuMeta fica em Sessao.prototype. Duas instâncias encontram o mesmo método por meio desse protótipo.\n\nOutra opção é guardar objetos simples e passar cada sessão para uma função. Você pode compor regras pequenas, como combinar o filtro de tema com a regra de sessão concluída, sem criar uma hierarquia de classes. As duas opções podem funcionar; compare como ficaria a leitura dos dados e como você recuperaria o comportamento depois de carregar JSON.",
+    "arquivo": "dois-modelos-de-sessao.js",
+    "codigo": "// O método da classe e a função recebem os mesmos dados no comparativo.\nclass Sessao {\n  constructor(meta, feitos) {\n    this.meta = meta;\n    this.feitos = feitos;\n  }\n  atingiuMeta() {\n    return this.feitos >= this.meta;\n  }\n}\nconst aula = new Sessao(20, 20);\nconst revisao = new Sessao(20, 12);\nconst atingiuMeta = (dados) => dados.feitos >= dados.meta;\nconst registro = { meta: 20, feitos: 20 };\nconsole.log(aula.atingiuMeta(), atingiuMeta(registro), revisao.atingiuMeta());\nconsole.log(aula.atingiuMeta === Sessao.prototype.atingiuMeta);",
+    "pratica": "Compare as duas versões com uma sessão parcial e outra concluída do Farol. Escolha um único modelo para continuar usando e anote no README onde a regra de conclusão fica e como ela será aplicada a um registro recuperado.",
+    "dica": "JSON guarda dados, não métodos de protótipo; lembre-se disso se optar por reconstruir instâncias ao carregar o plano.",
+    "criterio": "Os dois modelos concordam nos casos de revisão parcial e completa. O Farol mantém apenas o modelo escolhido, e o README explica a escolha com um efeito concreto na leitura ou na recuperação do plano."
+  },
+  {
+    "dia": 16,
+    "objetivo": "Salvar o plano no navegador, restaurá-lo ao abrir a página e avisar quando a cópia não puder ser lida.",
+    "explicacao": "localStorage guarda texto para a origem da página. Use JSON.stringify para transformar o plano em texto e JSON.parse para recuperar os dados. Sirva a página por HTTP local e mantenha o mesmo endereço e porta entre os testes. O armazenamento não sincroniza cópias entre navegadores.\n\nUma chave ausente significa que ainda não há plano salvo. Já um JSON ilegível ou com formato errado pede um aviso e um estado temporário vazio. O exemplo recupera apenas uma lista de títulos, por isso confere se cada item é texto; no Farol, valide os campos das sessões. Não sobrescreva a cópia ruim só por ter aberto a página.",
+    "arquivo": "plano-no-navegador.html",
+    "codigo": "<!doctype html>\n<html lang='pt-BR'>\n<meta charset='utf-8'>\n<title>Plano salvo no Farol</title>\n<h1>Plano de ensaio</h1>\n<button type='button' id='salvar'>Salvar lista de exemplo</button>\n<p id='aviso' role='status'></p>\n<p id='plano'></p>\n<script>\n// Esta chave de ensaio não é a mesma do plano real.\nconst chave = 'farol:ensaio-plano:v1';\nconst aviso = document.querySelector('#aviso');\nconst plano = document.querySelector('#plano');\nfunction mostrar(titulos) {\n  plano.textContent = titulos.length ? titulos.join(', ') : 'Nenhuma sessão carregada.';\n}\ntry {\n  const texto = localStorage.getItem(chave);\n  const titulos = texto === null ? [] : JSON.parse(texto);\n  if (!Array.isArray(titulos) || !titulos.every((item) => typeof item === 'string')) {\n    throw new Error('Formato inesperado');\n  }\n  mostrar(titulos);\n} catch {\n  mostrar([]);\n  aviso.textContent = 'Não foi possível ler a cópia local.';\n}\ndocument.querySelector('#salvar').addEventListener('click', () => {\n  const titulos = ['Reler o capítulo', 'Esboçar o resumo'];\n  mostrar(titulos);\n  try {\n    localStorage.setItem(chave, JSON.stringify(titulos));\n    aviso.textContent = 'Plano de ensaio salvo.';\n  } catch {\n    aviso.textContent = 'Plano aberto, mas não salvo neste navegador.';\n  }\n});\n</script>\n</html>",
+    "pratica": "Salve as sessões do Farol com uma chave própria e recarregue para verificar a restauração. Num perfil de teste com dados fictícios, substitua a cópia salva por um texto que não seja JSON e depois por um JSON de tipo diferente do esperado.",
+    "dica": "Teste a recuperação numa cópia descartável do plano; não limpe todo o armazenamento do navegador para simular uma falha.",
+    "criterio": "Um plano válido reaparece ao recarregar. Os dois formatos inválidos exibem um aviso e uma tela vazia ainda utilizável, sem substituir a cópia ao abrir."
+  },
+  {
+    "dia": 17,
+    "objetivo": "Organizar regras, armazenamento e interface em módulos ES com responsabilidades distintas.",
+    "explicacao": "Um módulo expõe apenas os nomes marcados com export. Outro módulo pode importar esses nomes com import, indicando de qual arquivo vêm. No Farol, deixe o cálculo de progresso no domínio, a leitura do navegador no armazenamento e os seletores de elementos na interface. O domínio não precisa importar as outras duas partes.\n\nO exemplo está dividido em três arquivos, marcados nos comentários. Carregue interface.mjs em uma página com script do tipo module e um elemento com id='resumo'; sirva os arquivos por HTTP local em vez de abrir o HTML pelo caminho do disco. Assim, você pode importar as regras no Node sem montar a página nem simular o armazenamento.",
+    "arquivo": "interface.mjs",
+    "codigo": "// regras.mjs: recebe dados e devolve uma contagem.\nexport function pontuar(sessoes) {\n  return sessoes.filter((sessao) => sessao.estado === 'concluída').length;\n}\n\n// armazenamento.mjs: a entrada de teste só lê um dado local conhecido.\nexport function lerSessoesDeEnsaio() {\n  return [{ estado: 'planejada' }, { estado: 'concluída' }];\n}\n\n// interface.mjs: conecta a contagem ao elemento da página.\nimport { pontuar } from './regras.mjs';\nimport { lerSessoesDeEnsaio } from './armazenamento.mjs';\ndocument.querySelector('#resumo').textContent = `Sessões concluídas: ${pontuar(lerSessoesDeEnsaio())}`;",
+    "pratica": "Separe em três módulos o Farol já construído. Mova a leitura e a gravação local para armazenamento e conserve o tratamento de erro. Importe a regra de progresso no Node com uma lista pequena para mostrar que ela funciona fora da interface.",
+    "dica": "Desenhe as setas dos imports antes de mover os arquivos: interface pode chamar o domínio, mas o domínio não chama a interface.",
+    "criterio": "A página continua a restaurar as sessões e atualizar o resumo. Chamar a mesma regra em Node com uma sessão concluída e uma planejada retorna um sem acessar o navegador."
+  },
+  {
+    "dia": 18,
+    "objetivo": "Verificar o rótulo de uma sessão e ligar a mensagem de erro ao campo correspondente.",
+    "explicacao": "Escolha a regra de rótulo antes de escrever a expressão regular. Neste exemplo, o texto passa por normalização NFC e perde espaços das pontas; depois precisa ter de 3 a 40 pontos de código, começar com letra ou número e conter apenas letras, marcas de acento, números, espaços ou hífen. As âncoras ^ e $ aplicam a regra ao texto inteiro.\n\nSe o campo falhar, mostre a regra em uma frase e marque o campo com aria-invalid. aria-describedby liga o campo ao parágrafo que contém o retorno. Tire a marca quando a pessoa enviar um valor aceito. A expressão regular organiza os rótulos do Farol; ela não é uma proteção ao inserir conteúdo na página. Use textContent para exibir o rótulo como texto.",
+    "arquivo": "rotulo-e-feedback.html",
+    "codigo": "<!doctype html>\n<html lang='pt-BR'>\n<meta charset='utf-8'>\n<title>Rótulo de sessão no Farol</title>\n<form id='ensaio' novalidate>\n  <label for='rotulo'>Rótulo da sessão</label>\n  <input id='rotulo' required aria-describedby='retorno-rotulo'>\n  <button type='submit'>Conferir rótulo</button>\n</form>\n<p id='retorno-rotulo' role='status'></p>\n<script>\n// O ensaio verifica um único campo e não altera as sessões.\nconst campo = document.querySelector('#rotulo');\nconst retorno = document.querySelector('#retorno-rotulo');\nconst padrao = /^[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N} -]*$/u;\ndocument.querySelector('#ensaio').addEventListener('submit', (evento) => {\n  evento.preventDefault();\n  const rotulo = campo.value.trim().normalize('NFC');\n  const tamanho = Array.from(rotulo).length;\n  if (tamanho < 3 || tamanho > 40 || !padrao.test(rotulo)) {\n    campo.setAttribute('aria-invalid', 'true');\n    retorno.textContent = 'Use de 3 a 40 caracteres, comece com letra ou número e use apenas letras, números, espaços ou hífen.';\n    campo.focus();\n    return;\n  }\n  campo.removeAttribute('aria-invalid');\n  retorno.textContent = `Rótulo aceito: ${rotulo}.`;\n});\n</script>\n</html>",
+    "pratica": "Aplique ao Farol uma regra de rótulo que aceite acentos. Confira um título normal, um curto e outro com caractere fora da regra; corrija este último usando só o teclado e verifique se a mensagem muda junto com a validade do campo.",
+    "dica": "Teste um rótulo com dois espaços nas pontas para conferir que a contagem usa o texto depois de trim.",
+    "criterio": "'Revisão 2' é aceito; 'ab' e 'Revisão@' são recusados com mensagem vinculada ao campo. Depois da correção, aria-invalid já não está presente."
+  },
+  {
+    "dia": 19,
+    "objetivo": "Registrar a conclusão como instante e formatar data e duração para quem usa o Farol.",
+    "explicacao": "Guarde o instante de conclusão em uma string ISO com fuso explícito, como a produzida por new Date().toISOString(). Guarde a duração em minutos, separada do horário. Dessa forma, o Farol pode ordenar os registros, somar os minutos e só depois formatar a apresentação.\n\nUse Intl.DateTimeFormat para apresentar a data e Intl.NumberFormat para escolher os nomes das unidades de duração. O fuso determina o dia exibido: perto da meia-noite, a data em UTC pode ser diferente da data local. A amostra fixa UTC para ser repetível; para o uso diário, documente se a tela usa o fuso do navegador ou um fuso escolhido.",
+    "arquivo": "calendario-do-estudo.js",
+    "codigo": "// O exemplo fixa o instante e o fuso para dar a mesma data em qualquer máquina.\nconst registro = { terminadoEm: '2026-03-09T15:40:00.000Z', minutos: 75 };\nconst data = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });\nconst emHoras = new Intl.NumberFormat('pt-BR', { style: 'unit', unit: 'hour', unitDisplay: 'long' });\nconst emMinutos = new Intl.NumberFormat('pt-BR', { style: 'unit', unit: 'minute', unitDisplay: 'long' });\nconst horas = Math.floor(registro.minutos / 60);\nconst minutos = registro.minutos % 60;\nconst duracao = horas === 0 ? emMinutos.format(minutos)\n  : [emHoras.format(horas), minutos > 0 ? emMinutos.format(minutos) : ''].filter(Boolean).join(' e ');\nconsole.log(data.format(new Date(registro.terminadoEm)), duracao);",
+    "pratica": "No Farol, grave o instante quando a sessão for concluída e mostre a data no histórico. Formate durações de 1, 60 e 75 minutos e confira uma sessão próxima da meia-noite de acordo com o fuso que você escolheu.",
+    "dica": "Evite gravar a apresentação localizada como dado: o resumo semanal ainda precisa do número de minutos.",
+    "criterio": "O registro de exemplo em UTC mostra '9 de março de 2026' e '1 hora e 15 minutos'. Com 60 minutos, a tela não acrescenta '0 minutos', e o total continua numérico."
+  },
+  {
+    "dia": 20,
+    "objetivo": "Centralizar as sessões e o filtro em um estado que funcione com um fluxo por teclado.",
+    "explicacao": "Guarde a lista de sessões e a seleção atual em um objeto de estado. Eventos mudam esse objeto, e a renderização lê dele para exibir as linhas. Não use os cartões como fonte do histórico: ao trocar o filtro, eles somem da tela sem terem sido excluídos.\n\nRótulos ajudam a identificar cada controle, e um contorno visível mostra onde o teclado está. Mantenha formulário e filtro fora da lista que você redesenha para não derrubar o foco a cada atualização. Se remover um cartão com o teclado, devolva o foco ao próximo botão correspondente ou a um controle que ainda exista.",
+    "arquivo": "estado-e-teclado.html",
+    "codigo": "<!doctype html>\n<html lang='pt-BR'>\n<meta charset='utf-8'>\n<title>Farol por teclado</title>\n<style>:focus-visible { outline: 3px solid #1851a1; outline-offset: 3px; }</style>\n<h1>Histórico do Farol</h1>\n<label for='filtro'>Filtrar sessões</label>\n<select id='filtro'>\n  <option value='todas'>Todas</option>\n  <option value='concluída'>Concluídas</option>\n</select>\n<p id='quantidade' role='status'></p>\n<ul id='linhas'></ul>\n<script>\n// A lista é recalculada sem substituir o controle que tem o foco.\nconst estado = { filtro: 'todas', sessoes: [\n  { titulo: 'Rever a pauta', estado: 'concluída' },\n  { titulo: 'Desenhar o esquema', estado: 'planejada' },\n] };\nconst filtro = document.querySelector('#filtro');\nfunction renderizar() {\n  const visiveis = estado.sessoes.filter((sessao) => estado.filtro === 'todas' || sessao.estado === estado.filtro);\n  const itens = visiveis.map((sessao) => {\n    const item = document.createElement('li');\n    item.textContent = sessao.titulo;\n    return item;\n  });\n  document.querySelector('#linhas').replaceChildren(...itens);\n  document.querySelector('#quantidade').textContent = `Sessões exibidas: ${itens.length}.`;\n}\nfiltro.addEventListener('change', () => {\n  estado.filtro = filtro.value;\n  renderizar();\n});\nrenderizar();\n</script>\n</html>",
+    "pratica": "No Farol, mantenha as sessões e o filtro no estado. Guarde o mouse e execute o fluxo de adicionar, concluir, filtrar e remover. Anote onde o foco deve parar após cada ação e corrija a primeira etapa que não bater com o registro.",
+    "dica": "Tente voltar com Shift+Tab. Uma ordem que só funciona quando você avança costuma esconder um controle mal posicionado.",
+    "criterio": "O fluxo completo funciona com Tab, Shift+Tab, setas e Enter ou Espaço quando aplicável. O foco fica visível, os campos têm rótulos e a remoção deixa o foco em um controle acessível."
+  }
+]

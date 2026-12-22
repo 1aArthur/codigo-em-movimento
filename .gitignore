@@ -6,3 +6,8 @@ dist/
 !.env.example
 *.log
 npm-debug.log*
+public/motion/
+.vercel/
+playwright-report/
+test-results/
+build/
